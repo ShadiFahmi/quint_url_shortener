@@ -1,0 +1,29 @@
+<h1>URL Shortener Dashboard</h1>
+
+<p>
+  <%= link_to "Create New Link", new_link_path %>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Target URL</th>
+      <th>Slug</th>
+      <th>Total Clicks</th>
+      <th> TO-DO Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @links.each do |link| %>
+      <tr>
+        <td><%= link_to link.name, link_path(link.slug) %></td>
+        <td><%= link.target_url %></td>
+        <td><%= link.slug %></td>
+        <td><%= link.visits_count %></td>
+        <td>Delete</td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

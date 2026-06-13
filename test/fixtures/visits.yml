@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  link: one
+  visitor_key: MyString
+  user_agent: MyText
+  referrer: MyText
+  ip: MyString
+
+two:
+  link: two
+  visitor_key: MyString
+  user_agent: MyText
+  referrer: MyText
+  ip: MyString

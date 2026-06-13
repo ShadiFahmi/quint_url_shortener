@@ -1,0 +1,38 @@
+<h1>Create New Short Link</h1>
+
+<%= form_with model: @link do |form| %>
+  <% if @link.errors.any? %>
+    <div>
+      <h2><%= pluralize(@link.errors.count, "error") %> prevented this link from being saved:</h2>
+
+      <ul>
+        <% @link.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <%= form.label :name %><br>
+    <%= form.text_field :name %>
+  </p>
+
+  <p>
+    <%= form.label :target_url %><br>
+    <%= form.text_field :target_url %>
+  </p>
+
+  <p>
+    <%= form.label :slug, "Custom slug (optional)" %><br>
+    <%= form.text_field :slug %>
+  </p>
+
+  <p>
+    <%= form.submit "Create Link" %>
+  </p>
+<% end %>
+
+<p>
+  <%= link_to "Back to Dashboard", root_path %>
+</p>

@@ -1,0 +1,42 @@
+<h1><%= @link.name %></h1>
+
+<p>
+  <strong>Target URL:</strong>
+  <%= @link.target_url %>
+</p>
+
+<p>
+  <strong>Short URL:</strong>
+  <%= link_to redirect_url(@link.slug), redirect_path(@link.slug), target: "_blank", rel: "noopener"  %>
+</p>
+
+<p>
+  <strong>Total Visits:</strong>
+  <%= @total_visits %>
+</p>
+
+<p>
+  <%= link_to "Back to Dashboard", root_path %>
+</p>
+
+<h2>Last 50 Visits</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Timestamp</th>
+      <th>User Agent</th>
+      <th>Referrer</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @visits.each do |visit| %>
+      <tr>
+        <td><%= visit.created_at %></td>
+        <td><%= visit.user_agent.presence || "N/A" %></td>
+        <td><%= visit.referrer.presence || "Direct / unknown" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
