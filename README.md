@@ -17,3 +17,4 @@ rails demo_data:clear
 rails demo_data:reset
 
 These tasks were added to make it easier to evaluate dashboard behavior, analytics counts, and scalability considerations without manually creating large amounts of data.
+
